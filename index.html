@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Payroll System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #495057;
+            line-height: 1.6;
+        }
+
+        .container {
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background-color: #343a40;
+            color: white;
+            padding: 30px 40px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            background-color: #20c997;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px 25px;
+            border-radius: 10px;
+            min-width: 150px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 40px;
+        }
+
+        /* Controls Section */
+        .controls-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #343a40;
+            margin-bottom: 5px;
+        }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+            color: #6c757d;
+            margin-bottom: 20px;
+        }
+
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-container {
+            position: relative;
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 45px 14px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background-color: white;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #20c997;
+            box-shadow: 0 0 0 3px rgba(32, 201, 151, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: #6c757d;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Table Section */
+        .table-section {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .payroll-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background-color: #e9ecef;
+        }
+
+        th {
+            padding: 18px 20px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #343a40;
+            white-space: nowrap;
+        }
+
+        .sortable {
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.2s;
+            position: relative;
+        }
+
+        .sortable:hover {
+            background-color: #dee2e6;
+        }
+
+        .sort-indicator {
+            margin-left: 8px;
+            font-size: 1rem;
+            color: #6c757d;
+            transition: color 0.2s;
+        }
+
+        .sortable:hover .sort-indicator {
+            color: #343a40;
+        }
+
+        .sort-indicator.asc::before {
+            content: '↑';
+            color: #20c997;
+        }
+
+        .sort-indicator.desc::before {
+            content: '↓';
+            color: #20c997;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e9ecef;
+            transition: background-color 0.2s;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        td {
+            padding: 18px 20px;
+            font-size: 0.95rem;
+        }
+
+        td:first-child {
+            font-weight: 600;
+            color: #20c997;
+        }
+
+        td:nth-child(3),
+        td:nth-child(4) {
+            color: #6c757d;
+        }
+
+        td:last-child {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #343a40;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .no-results.show {
+            display: block;
+        }
+
+        .no-results-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .no-results p {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #343a40;
+            margin-bottom: 5px;
+        }
+
+        .no-results span {
+            font-size: 0.95rem;
+            color: #6c757d;
+        }
+
+        /* Summary Section */
+        .summary-section {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+        }
+
+        .summary-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #343a40;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #20c997;
+        }
+
+        .summary-label {
+            font-size: 0.95rem;
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        .summary-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #343a40;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-stats {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .logo-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 2rem;
+            }
+
+            .header h1 {
+                font-size: 1.4rem;
+            }
+
+            .header-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .stat-card {
+                width: 100%;
+            }
+
+            .controls-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-container {
+                max-width: 100%;
+            }
+
+            .action-buttons {
+                width: 100%;
+            }
+
+            .btn {
+                flex: 1;
+            }
+
+            th, td {
+                padding: 12px 10px;
+                font-size: 0.85rem;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">💼</div>
+                    <div>
+                        <h1>Employee Payroll System</h1>
+                        <p class="subtitle">Human Resources Management Portal</p>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-card">
+                        <p class="stat-label">Total Employees</p>
+                        <p class="stat-value" id="totalEmployees">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="stat-label">Total Payroll</p>
+                        <p class="stat-value" id="totalPayroll">₹0.00</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Controls Section -->
+            <section class="controls-section">
+                <div class="section-title">
+                    <h2>Employee Records</h2>
+                    <p class="section-subtitle">View and manage employee payroll information</p>
+                </div>
+                
+                <div class="controls-bar">
+                    <div class="search-container">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            class="search-input"
+                            placeholder="Search by Employee ID (e.g., EMP001)"
+                        >
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary" id="resetBtn">
+                            Reset View
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Table Section -->
+            <section class="table-section">
+                <div class="table-container">
+                    <table class="payroll-table" id="payrollTable">
+                        <thead>
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Name</th>
+                                <th>Hourly Rate</th>
+                                <th>Hours Worked</th>
+                                <th class="sortable" id="salaryHeader">
+                                    Gross Salary
+                                    <span class="sort-indicator" id="sortIndicator">⇅</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Employee rows will be dynamically inserted here -->
+                        </tbody>
+                    </table>
+                    
+                    <div class="no-results" id="noResults">
+                        <div class="no-results-icon">📋</div>
+                        <p>No employees found</p>
+                        <span>Try adjusting your search criteria</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Summary Section -->
+            <section class="summary-section">
+                <div class="summary-card">
+                    <h3>Payroll Summary</h3>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span class="summary-label">Employees Displayed:</span>
+                            <span class="summary-value" id="displayedCount">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Average Salary:</span>
+                            <span class="summary-value" id="averageSalary">₹0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Highest Salary:</span>
+                            <span class="summary-value" id="highestSalary">₹0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Lowest Salary:</span>
+                            <span class="summary-value" id="lowestSalary">₹0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Employee data structure with Indian names
+        let employees = [
+            { id: 'EMP001', name: 'Mahi Shukla', hourlyRate: 850.00, hoursWorked: 160 },
+            { id: 'EMP002', name: 'Abhishek Karthik', hourlyRate: 920.00, hoursWorked: 168 },
+            { id: 'EMP003', name: 'Loki Chintu', hourlyRate: 750.00, hoursWorked: 152 },
+            { id: 'EMP004', name: 'Thor Boy', hourlyRate: 880.00, hoursWorked: 160 },
+            { id: 'EMP005', name: 'Aishwarya Maha', hourlyRate: 950.00, hoursWorked: 176 },
+            { id: 'EMP006', name: 'Teja Chinnu', hourlyRate: 800.00, hoursWorked: 144 },
+            { id: 'EMP007', name: 'Rajesh Kumar', hourlyRate: 890.00, hoursWorked: 160 },
+            { id: 'EMP008', name: 'Priya Sharma', hourlyRate: 825.00, hoursWorked: 168 },
+            { id: 'EMP009', name: 'Arjun Reddy', hourlyRate: 780.00, hoursWorked: 152 },
+            { id: 'EMP010', name: 'Sneha Patel', hourlyRate: 910.00, hoursWorked: 160 },
+            { id: 'EMP011', name: 'Vikram Singh', hourlyRate: 870.00, hoursWorked: 176 },
+            { id: 'EMP012', name: 'Ananya Iyer', hourlyRate: 840.00, hoursWorked: 168 },
+            { id: 'EMP013', name: 'Rohit Mehta', hourlyRate: 795.00, hoursWorked: 160 },
+            { id: 'EMP014', name: 'Divya Nair', hourlyRate: 905.00, hoursWorked: 152 },
+            { id: 'EMP015', name: 'Karan Verma', hourlyRate: 860.00, hoursWorked: 144 }
+        ];
+
+        let displayedEmployees = [...employees];
+        let sortOrder = 'none';
+
+        const tableBody = document.getElementById('tableBody');
+        const searchInput = document.getElementById('searchInput');
+        const salaryHeader = document.getElementById('salaryHeader');
+        const sortIndicator = document.getElementById('sortIndicator');
+        const resetBtn = document.getElementById('resetBtn');
+        const noResults = document.getElementById('noResults');
+
+        const totalEmployees = document.getElementById('totalEmployees');
+        const totalPayroll = document.getElementById('totalPayroll');
+        const displayedCount = document.getElementById('displayedCount');
+        const averageSalary = document.getElementById('averageSalary');
+        const highestSalary = document.getElementById('highestSalary');
+        const lowestSalary = document.getElementById('lowestSalary');
+
+        searchInput.addEventListener('input', handleSearch);
+        salaryHeader.addEventListener('click', handleSort);
+        resetBtn.addEventListener('click', handleReset);
+
+        function calculateSalary(employee) {
+            return employee.hourlyRate * employee.hoursWorked;
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                minimumFractionDigits: 2
+            }).format(amount);
+        }
+
+        function displayEmployees(employeeList) {
+            if (employeeList.length === 0) {
+                tableBody.innerHTML = '';
+                noResults.classList.add('show');
+                return;
+            }
+
+            noResults.classList.remove('show');
+            
+            tableBody.innerHTML = employeeList.map(employee => {
+                const grossSalary = calculateSalary(employee);
+                return `
+                    <tr>
+                        <td>${employee.id}</td>
+                        <td>${employee.name}</td>
+                        <td>${formatCurrency(employee.hourlyRate)}</td>
+                        <td>${employee.hoursWorked} hrs</td>
+                        <td>${formatCurrency(grossSalary)}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            updateStats(employeeList);
+        }
+
+        function updateStats(employeeList) {
+            const salaries = employeeList.map(emp => calculateSalary(emp));
+            
+            totalEmployees.textContent = employees.length;
+            
+            const totalPay = employees.reduce((sum, emp) => sum + calculateSalary(emp), 0);
+            totalPayroll.textContent = formatCurrency(totalPay);
+            
+            displayedCount.textContent = employeeList.length;
+            
+            if (employeeList.length > 0) {
+                const avgSal = salaries.reduce((sum, sal) => sum + sal, 0) / salaries.length;
+                averageSalary.textContent = formatCurrency(avgSal);
+                
+                const maxSal = Math.max(...salaries);
+                highestSalary.textContent = formatCurrency(maxSal);
+                
+                const minSal = Math.min(...salaries);
+                lowestSalary.textContent = formatCurrency(minSal);
+            } else {
+                averageSalary.textContent = '₹0.00';
+                highestSalary.textContent = '₹0.00';
+                lowestSalary.textContent = '₹0.00';
+            }
+        }
+
+        function handleSearch() {
+            const searchTerm = searchInput.value.trim().toUpperCase();
+            
+            if (searchTerm === '') {
+                displayedEmployees = [...employees];
+            } else {
+                displayedEmployees = employees.filter(emp => 
+                    emp.id.toUpperCase().includes(searchTerm)
+                );
+            }
+            
+            if (sortOrder !== 'none') {
+                applySortToDisplayed();
+            }
+            
+            displayEmployees(displayedEmployees);
+        }
+
+        function handleSort() {
+            if (sortOrder === 'none') {
+                sortOrder = 'desc';
+            } else if (sortOrder === 'desc') {
+                sortOrder = 'asc';
+            } else {
+                sortOrder = 'none';
+            }
+            
+            updateSortIndicator();
+            applySortToDisplayed();
+            displayEmployees(displayedEmployees);
+        }
+
+        function applySortToDisplayed() {
+            if (sortOrder === 'desc') {
+                displayedEmployees.sort((a, b) => calculateSalary(b) - calculateSalary(a));
+            } else if (sortOrder === 'asc') {
+                displayedEmployees.sort((a, b) => calculateSalary(a) - calculateSalary(b));
+            } else {
+                const searchTerm = searchInput.value.trim().toUpperCase();
+                if (searchTerm === '') {
+                    displayedEmployees = [...employees];
+                } else {
+                    displayedEmployees = employees.filter(emp => 
+                        emp.id.toUpperCase().includes(searchTerm)
+                    );
+                }
+            }
+        }
+
+        function updateSortIndicator() {
+            sortIndicator.className = 'sort-indicator';
+            
+            if (sortOrder === 'desc') {
+                sortIndicator.classList.add('desc');
+            } else if (sortOrder === 'asc') {
+                sortIndicator.classList.add('asc');
+            }
+        }
+
+        function handleReset() {
+            searchInput.value = '';
+            sortOrder = 'none';
+            displayedEmployees = [...employees];
+            updateSortIndicator();
+            displayEmployees(displayedEmployees);
+        }
+
+        displayEmployees(displayedEmployees);
+    </script>
+</body>
+</html>
