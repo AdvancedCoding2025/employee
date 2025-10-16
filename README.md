@@ -45,6 +45,12 @@ EmployeePayroll/
 ├── index.html      # Contains all HTML, CSS, and JavaScript for the app
 └── README.md       # Project documentation
 ```
+## Screenshots
+1. Home Page – student records and the grid
+![home](ss/home.png)
+
+2. Search Functionality – Searching employee by name
+![home](ss/search.png)
 
 ## Future Improvements
 - Add functionality to add, edit, and delete employees.
